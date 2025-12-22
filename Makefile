@@ -4,17 +4,22 @@ IOS_CC = xcrun --sdk iphoneos clang
 IOS_CODESIGN = codesign
 IOS_ENT = ent.plist
 
-MAC_ARCH = -arch arm64 -arch x86_64
-IOS_ARCH = -arch armv7 -arch arm64
-
 CFLAGS = -O3
 CFLAGS += -Ililirecovery
 LDFLAGS = -framework IOKit -framework CoreFoundation
 
-IOS_CFLAGS = -miphoneos-version-min=6.0
+ifeq ($(WITH_ARMV7),1)
+	IOS_ARCH = -arch armv7 -arch arm64
+	IOS_CFLAGS = -miphoneos-version-min=6.0
+else
+	IOS_ARCH = -arch arm64
+	IOS_CFLAGS = -miphoneos-version-min=7.0
+endif
+
 IOS_CFLAGS += -Iinclude
 IOS_IOKIT_LINK = ln -fsh $(shell xcrun --sdk macosx --show-sdk-path)/System/Library/Frameworks/IOKit.framework/Versions/Current/Headers ./include/IOKit
 
+MAC_ARCH = -arch arm64 -arch x86_64
 MAC_CFLAGS = -mmacos-version-min=10.8
 
 CHECKM8_SRC = checkm8.c lilirecovery/lilirecovery.c
@@ -25,7 +30,7 @@ DIR_HELPER = mkdir -p $(@D)
 
 .PHONY: all ios mac clean
 
-all: ios mac
+all: mac ios
 	@echo "done!"
 
 ios: $(CHECKM8_IOS_BUILD)

@@ -45,6 +45,8 @@ Then just use `make`:
 done!
 ```
 
+Add `WITH_ARMV7=1` to the invocation to build armv7 iOS version as well (broken since Xcode 16)
+
 ## Credits
 
 * **@axi0mX** - for checkm8 bug & original exploit
