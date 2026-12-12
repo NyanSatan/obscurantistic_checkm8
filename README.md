@@ -14,7 +14,7 @@ On older versions of iOS & OS X it might take up to 1-1.5 minutes and even more
 ## Usage
 
 ```
-➜  obscurantistic_checkm8 git:(master) ✗ build/obscurantistic_checkm8
+➜  obscurantistic_checkm8
 ***          checkm8 exploit by @axi0mX           ***
 *** s5l8747x/Haywire implementation by @a1exdandy ***
 ***     libirecovery/iOS port by @nyan_satan      ***
@@ -39,7 +39,7 @@ Requirements:
 Then just use `make`:
 
 ```
-➜  obscurantistic_checkm8 git:(master) ✗ make                                                                                       
+➜  obscurantistic_checkm8 git:(master) make
         building obscurantistic_checkm8 for iOS
         building obscurantistic_checkm8 for Mac
 done!
