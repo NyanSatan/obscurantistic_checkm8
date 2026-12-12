@@ -1,4 +1,4 @@
-/* 
+/*
  * this is pretty much a direct rewrite
  * of original checkm8 implementation from ipwndfu
  */
@@ -54,7 +54,7 @@ irecv_client_t acquire_device(int attempts, bool need_found_report, bool need_no
     bool connected = false;
 
 /* this is probably worth tuning */
-#define ATTEMPT_PERIOD_USEC (100 * 1000)  
+#define ATTEMPT_PERIOD_USEC (100 * 1000)
 
     for (int i = 0; i < attempts; i++) {
         if (irecv_open_with_ecid(&client, 0) == IRECV_E_SUCCESS) {
